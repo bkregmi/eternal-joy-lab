@@ -8,16 +8,6 @@ const Pranayama = () => {
   const [phaseIndex, setPhaseIndex] = useState(0); // 0: Inhale, 1: Hold, 2: Exhale, 3: Hold
   const [count, setCount] = useState(0);
 
-  const typeScrollerRef = useRef(null);
-  const stepScrollerRef = useRef(null);
-
-  const scroll = (ref, direction) => {
-    if (ref.current) {
-      const scrollAmount = direction === 'left' ? -200 : 200;
-      ref.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
-
   const mudras = [
     { name: 'Chin Mudra', description: 'Touch the tips of your thumb and index fingers. Keep the other three fingers straight and relaxed. Rest your hands on your knees with palms facing up.' },
     { name: 'Chinmaya Mudra', description: 'Touch the tips of your thumb and index fingers. Curl the remaining three fingers into your palms. Rest your hands on your knees with palms facing up.' },
@@ -290,108 +280,23 @@ const Pranayama = () => {
       <div className="row">
         <div className="col-md-8 offset-md-2">
           <section className="whiteBG" style={{ padding: '30px', borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)' }}>
-            {/* Horizontal Scrolling for Category Selection */}
-            <div className="section-selector-container" style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              marginBottom: '30px',
-              background: '#fff',
-              padding: '10px',
-              borderRadius: '15px',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-              border: '1px solid #f0e6d2'
-            }}>
-              <button className="btn btn-secondary" onClick={() => scroll(typeScrollerRef, 'left')} style={{ borderRadius: '50%', width: '30px', height: '30px', padding: 0 }}>&lt;</button>
-              <div ref={typeScrollerRef} style={{ 
-                display: 'flex', 
-                overflowX: 'auto', 
-                whiteSpace: 'nowrap', 
-                flex: 1, 
-                margin: '0 10px',
-                msOverflowStyle: 'none',
-                scrollbarWidth: 'none'
-              }}>
-                <style>{`div::-webkit-scrollbar { display: none; }`}</style>
-                <button 
-                  className={`btn p-btn ${exerciseType === 'mudra' ? 'btn-primary' : 'btn-secondary'}`} 
-                  onClick={() => { resetExercise(); setExerciseType('mudra'); }}
-                  style={{ 
-                    marginRight: '10px', 
-                    flexShrink: 0,
-                    backgroundColor: exerciseType === 'mudra' ? '#ff9933' : '#fff',
-                    borderColor: '#ff9933',
-                    color: exerciseType === 'mudra' ? '#fff' : '#ff9933'
-                  }}
-                >Mudra Kriya</button>
-                <button 
-                  className={`btn p-btn ${exerciseType === 'organ' ? 'btn-primary' : 'btn-secondary'}`} 
-                  onClick={() => { resetExercise(); setExerciseType('organ'); }}
-                  style={{ 
-                    marginRight: '10px', 
-                    flexShrink: 0,
-                    backgroundColor: exerciseType === 'organ' ? '#ff9933' : '#fff',
-                    borderColor: '#ff9933',
-                    color: exerciseType === 'organ' ? '#fff' : '#ff9933'
-                  }}
-                >Organ Breathing</button>
-                <button 
-                  className={`btn p-btn ${exerciseType === 'traditional' ? 'btn-primary' : 'btn-secondary'}`} 
-                  onClick={() => { resetExercise(); setExerciseType('traditional'); }}
-                  style={{ 
-                    marginRight: '10px', 
-                    flexShrink: 0,
-                    backgroundColor: exerciseType === 'traditional' ? '#ff9933' : '#fff',
-                    borderColor: '#ff9933',
-                    color: exerciseType === 'traditional' ? '#fff' : '#ff9933'
-                  }}
-                >Traditional Pranayama</button>
-              </div>
-              <button className="btn btn-secondary" onClick={() => scroll(typeScrollerRef, 'right')} style={{ borderRadius: '50%', width: '30px', height: '30px', padding: 0 }}>&gt;</button>
-            </div>
-
-            {/* Horizontal Scrolling for Individual Pranayama Selection */}
-            <div className="step-selector-container" style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              marginBottom: '20px',
-              background: '#fcfaf5',
-              padding: '5px',
-              borderRadius: '15px'
-            }}>
-              <button className="btn btn-link btn-sm" onClick={() => scroll(stepScrollerRef, 'left')}>&lt;</button>
-              <div ref={stepScrollerRef} style={{ 
-                display: 'flex', 
-                overflowX: 'auto', 
-                whiteSpace: 'nowrap', 
-                flex: 1, 
-                margin: '0 10px',
-                msOverflowStyle: 'none',
-                scrollbarWidth: 'none'
-              }}>
-                {activeData.map((step, idx) => (
-                  <button
-                    key={idx}
-                    className={`btn btn-sm ${mudraIndex === idx ? 'btn-info' : 'btn-link'}`}
-                    style={{ 
-                      borderRadius: '12px', 
-                      padding: '4px 15px',
-                      marginRight: '8px',
-                      flexShrink: 0,
-                      backgroundColor: mudraIndex === idx ? '#5bc0de' : 'transparent',
-                      color: mudraIndex === idx ? '#fff' : '#888'
-                    }}
-                    onClick={() => { resetExercise(); setMudraIndex(idx); }}
-                  >
-                    {step.name}
-                  </button>
-                ))}
-              </div>
-              <button className="btn btn-link btn-sm" onClick={() => scroll(stepScrollerRef, 'right')}>&gt;</button>
-            </div>
-
-            <h2 className="text-center" style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', marginBottom: '25px' }}>
+            <div className="d-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2" style={{ marginBottom: '20px' }}>
+              <h2 className="text-center text-md-start" style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', marginBottom: 0 }}>
               {exerciseType === 'mudra' ? 'Mudra Kriya' : exerciseType === 'organ' ? 'Organ Breathing' : 'Traditional Pranayama'}
-            </h2>
+              </h2>
+              <div style={{ width: '100%', maxWidth: '280px' }}>
+                <select
+                  className="form-select"
+                  aria-label="Choose a Pranayama category"
+                  value={exerciseType}
+                  onChange={(event) => { resetExercise(); setExerciseType(event.target.value); }}
+                >
+                  <option value="mudra">Mudra Kriya</option>
+                  <option value="organ">Organ Breathing</option>
+                  <option value="traditional">Traditional Pranayama</option>
+                </select>
+              </div>
+            </div>
             
             <div className="mudra-info" style={{ 
               marginBottom: '30px', 
@@ -400,7 +305,19 @@ const Pranayama = () => {
               backgroundColor: '#fffdfa',
               borderRadius: '0 15px 15px 0'
             }}>
-              <h4 style={{ color: '#ff9933', marginTop: 0, fontWeight: 'bold' }}>{activeData[mudraIndex].name}</h4>
+              <div style={{ maxWidth: '360px', marginBottom: '12px' }}>
+                <label htmlFor="pranayama-practice" className="form-label" style={{ color: '#ff9933', fontWeight: 'bold' }}>Choose a practice</label>
+                <select
+                  id="pranayama-practice"
+                  className="form-select"
+                  value={mudraIndex}
+                  onChange={(event) => { resetExercise(); setMudraIndex(Number(event.target.value)); }}
+                >
+                  {activeData.map((step, idx) => (
+                    <option key={idx} value={idx}>{step.name}</option>
+                  ))}
+                </select>
+              </div>
               <p style={{ fontSize: '1.1em', color: '#555', lineHeight: '1.6', margin: 0 }}>{activeData[mudraIndex].description}</p>
             </div>
 

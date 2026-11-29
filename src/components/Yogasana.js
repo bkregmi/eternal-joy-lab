@@ -185,22 +185,23 @@ const Yogasana = () => {
       <div className="row">
         <div className="col-md-12">
           <section className="whiteBG" style={{ padding: '10px', borderRadius: '15px', marginTop: '10px' }}>
-            <div className="section-selector" style={{ marginBottom: '20px', borderBottom: '1px solid #eee', paddingBottom: '10px' }}>
-              {Object.keys(yogaPractices).map((key) => (
-                <button 
-                  key={key}
-                  className={`btn ${activeTab === key ? 'btn-primary' : 'btn-secondary'}`} 
-                  style={{ marginRight: '10px', marginBottom: '10px' }}
-                  onClick={() => setActiveTab(key)}
+            <div className="d-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2" style={{ marginBottom: '20px', borderBottom: '1px solid #eee', paddingBottom: '10px' }}>
+              <h2 className="text-center text-md-start" style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', marginBottom: 0 }}>
+                {current.name}
+              </h2>
+              <div style={{ width: '100%', maxWidth: '320px' }}>
+                <select
+                  className="form-select"
+                  aria-label="Choose a yoga practice"
+                  value={activeTab}
+                  onChange={(event) => setActiveTab(event.target.value)}
                 >
-                  {yogaPractices[key].name}
-                </button>
-              ))}
+                  {Object.keys(yogaPractices).map((key) => (
+                    <option key={key} value={key}>{yogaPractices[key].name}</option>
+                  ))}
+                </select>
+              </div>
             </div>
-
-            <h2 style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', borderBottom: '2px solid #ff9933', paddingBottom: '5px' }}>
-              {current.name}
-            </h2>
             
             <div className="info-box" style={{ marginBottom: '15px', fontSize: '1.1em', color: '#555', fontFamily: "'Georgia', serif" }}>
               <p><strong>Description:</strong> {current.description}</p>
