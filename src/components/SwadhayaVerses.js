@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import SlokaViewer from './SlokaViewer';
 import gopiGeet from '../data/gopi-geet.json';
 import govindaAdipurusha from '../data/govinda-adipurusha.json';
@@ -11,7 +11,6 @@ import vishnuSahasranamam from '../data/vishnu-sahasranama.json';
 import gopalSahasranamam from '../data/gopal-sahastranam.json';
 const SwadhayaVerses = () => {
   const [activeTab, setActiveTab] = useState('gita');
-  const scrollerRef = useRef(null);
 
   const scriptures = useMemo(() => ({
     'gita': { 
@@ -46,62 +45,25 @@ const SwadhayaVerses = () => {
     }
   }), []);
 
-  const scroll = (direction) => {
-    if (scrollerRef.current) {
-      const scrollAmount = direction === 'left' ? -200 : 200;
-      scrollerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="swadhaya-verses">
-      <div className="scripture-nav" style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        background: '#fff', 
-        padding: '10px', 
-        margin: '10px 15px',
-        borderRadius: '15px',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-        position: 'sticky',
-        top: '10px',
-        zIndex: 100,
-        border: '1px solid #f0e6d2'
-      }}>
-        <button className="btn btn-secondary" onClick={() => scroll('left')} style={{ borderRadius: '50%', width: '30px', height: '30px', padding: 0 }}>&lt;</button>
-        
-        <div ref={scrollerRef} style={{ 
-          display: 'flex', 
-          overflowX: 'auto', 
-          whiteSpace: 'nowrap', 
-          flex: 1, 
-          margin: '0 10px',
-          msOverflowStyle: 'none',
-          scrollbarWidth: 'none'
-        }}>
-          <style>{`div::-webkit-scrollbar { display: none; }`}</style>
-          {Object.keys(scriptures).map((key) => (
-            <button 
-              key={key}
-              className={`btn ${activeTab === key ? 'btn-primary' : 'btn-secondary'}`} 
-              style={{ 
-                marginRight: '10px', 
-                flexShrink: 0,
-                backgroundColor: activeTab === key ? '#ff9933' : '#fff',
-                borderColor: '#ff9933',
-                color: activeTab === key ? '#fff' : '#ff9933'
-              }}
-              onClick={() => setActiveTab(key)}
-            >
-              {scriptures[key].name}
-            </button>
-          ))}
-        </div>
-
-        <button className="btn btn-secondary" onClick={() => scroll('right')} style={{ borderRadius: '50%', width: '30px', height: '30px', padding: 0 }}>&gt;</button>
-      </div>
-
-      <SlokaViewer data={scriptures[activeTab].data} pageTitle={scriptures[activeTab].title} />
+      <SlokaViewer
+        data={scriptures[activeTab].data}
+        pageTitle={scriptures[activeTab].title}
+        headerAction={
+          <select
+            className="form-select"
+            aria-label="Choose a scripture"
+            value={activeTab}
+            onChange={(event) => setActiveTab(event.target.value)}
+            style={{ width: '100%', maxWidth: '280px' }}
+          >
+            {Object.keys(scriptures).map((key) => (
+              <option key={key} value={key}>{scriptures[key].name}</option>
+            ))}
+          </select>
+        }
+      />
     </div>
   );
 };

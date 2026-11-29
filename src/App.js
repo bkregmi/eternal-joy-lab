@@ -32,7 +32,6 @@ function App() {
   return (
     <AuthProvider>
       <div className="app">
-        <header className="app-header"><h1>Eternal Bliss Lab (EBL)</h1></header>
         <Menu />
 
         <main>

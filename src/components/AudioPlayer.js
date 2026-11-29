@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import trackData from '../data/tracks.json';
 import './AudioPlayer.css';
-const AudioPlayer = ({ category }) => {
+const AudioPlayer = ({ category, headerAction }) => {
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [selectedTracks, setSelectedTracks] = useState([]);
   const [showPlaylist, setShowPlaylist] = useState(true);
@@ -69,8 +69,12 @@ const AudioPlayer = ({ category }) => {
             boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
             border: '1px solid #f0e6d2'
           }}>
-            <h1 style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', textAlign: 'center', textTransform: 'capitalize', borderBottom: '2px solid #ff9933', paddingBottom: '15px' }}>
-              🕉️ {category.replace(/-/g, ' ')} 🕉️
+            <h1
+              className={headerAction ? 'd-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2' : undefined}
+              style={{ color: '#c92200', fontFamily: "'Georgia', serif", fontWeight: 'bold', textAlign: headerAction ? undefined : 'center', textTransform: 'capitalize', borderBottom: '2px solid #ff9933', paddingBottom: '15px' }}
+            >
+              <span>🕉️ {category.replace(/-/g, ' ')} 🕉️</span>
+              {headerAction && <div style={{ width: '100%', maxWidth: '280px' }}>{headerAction}</div>}
             </h1>
             
             {activeYoutubeId && (

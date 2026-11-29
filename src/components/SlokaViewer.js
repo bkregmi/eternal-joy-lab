@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './PrayerViewer.css';
 import { SlokaAudioButton, stopAllAudio } from './SlokaAudio';
 
-const SlokaViewer = ({ data, pageTitle }) => {
+const SlokaViewer = ({ data, pageTitle, headerAction }) => {
   const [visibility, setVisibility] = useState({
     sanskrit: true,
     english: false,
@@ -59,11 +59,16 @@ const SlokaViewer = ({ data, pageTitle }) => {
     <div className="sloka-viewer-page" style={pageStyle}>
       <div className="container-fluid" style={{ padding: '0 15px' }}>
         <div className="row">
-          <div className="col-12 text-center" style={{ marginBottom: '5px' }}>
-            <h1 style={{ color: '#c92200', fontSize: '2em', fontFamily: "'Georgia', serif", fontWeight: 'bold', marginTop: '5px' }}>
-              {pageTitle}
-            </h1>
-            <div style={{ width: '80px', height: '3px', background: '#ff9933', margin: '5px auto' }}></div>
+          <div className={`col-12 ${headerAction ? '' : 'text-center'}`} style={{ marginBottom: '5px' }}>
+            <div className={headerAction ? 'd-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2' : undefined}>
+              <h1 className={headerAction ? 'text-center text-md-start' : undefined} style={{ color: '#c92200', fontSize: '2em', fontFamily: "'Georgia', serif", fontWeight: 'bold', marginTop: '5px', marginBottom: headerAction ? 0 : undefined }}>
+                {pageTitle}
+              </h1>
+              {headerAction && <div style={{ width: '100%', maxWidth: '280px' }}>{headerAction}</div>}
+            </div>
+            <div className={headerAction ? 'text-center text-md-start' : undefined}>
+              <div style={{ width: '80px', height: '3px', background: '#ff9933', margin: headerAction ? '5px 0' : '5px auto' }}></div>
+            </div>
           </div>
         </div>
 
