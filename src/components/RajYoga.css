@@ -1,0 +1,142 @@
+.raj-yoga-practice-panel {
+  overflow: hidden;
+  border: 1px solid #44403c;
+  border-radius: 1rem;
+  background: #1c1917;
+  color: #e7e5e4;
+}
+
+.raj-yoga-practice-panel .yogasana-page,
+.raj-yoga-practice-panel .pranayama-page {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.raj-yoga-practice-panel .whiteBG,
+.raj-yoga-practice-panel section {
+  border-color: #44403c !important;
+  background: #1c1917 !important;
+  color: #e7e5e4 !important;
+  box-shadow: none !important;
+}
+
+.raj-yoga-practice-panel .details-container,
+.raj-yoga-practice-panel .mudra-info,
+.raj-yoga-practice-panel .info-box {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
+.raj-yoga-practice-panel .mudra-info {
+  border-left-color: #ff9933 !important;
+}
+
+.raj-yoga-practice-panel .sequence-grid > div {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
+.raj-yoga-practice-panel .sequence-grid > div * {
+  color: #e7e5e4 !important;
+}
+
+.raj-yoga-practice-panel .sequence-grid > div > div:first-child {
+  color: #ff9933 !important;
+}
+
+.raj-yoga-practice-panel :is(h2, h3, h4, h5, h6, p, label, .list-group-item, .navigation-hint) {
+  color: #e7e5e4 !important;
+}
+
+.raj-yoga-practice-panel .form-select {
+  border-color: #57534e;
+  background-color: #292524;
+  color: #f5f5f4;
+}
+
+.raj-yoga-practice-panel .form-select option {
+  background: #292524;
+  color: #f5f5f4;
+}
+
+.raj-yoga-practice-panel .phase-indicator {
+  border-color: #57534e !important;
+  background: #292524 !important;
+  color: #d6d3d1 !important;
+}
+
+.raj-yoga-practice-panel .phase-indicator.active {
+  border-color: #ff9933 !important;
+  background: #ff9933 !important;
+  color: #fff !important;
+}
+
+.raj-yoga-practice-panel .timer-circle:not(.active) {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
+.raj-yoga-practice-panel .timer-circle:not(.active) h1,
+.raj-yoga-practice-panel .timer-circle:not(.active) h3 {
+  color: #d6d3d1 !important;
+}
+
+.raj-yoga-bija-panel {
+  overflow: hidden;
+  border: 1px solid #44403c;
+  border-radius: 1rem;
+  background: #1c1917;
+  color: #e7e5e4;
+}
+
+.raj-yoga-bija-panel .chakra-meditation-page {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.raj-yoga-bija-panel .whiteBG,
+.raj-yoga-bija-panel section {
+  border-color: #44403c !important;
+  background: #1c1917 !important;
+  color: #e7e5e4 !important;
+  box-shadow: none !important;
+}
+
+.raj-yoga-bija-panel .section-selector-container,
+.raj-yoga-bija-panel .step-selector-container,
+.raj-yoga-bija-panel .mudra-info {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
+.raj-yoga-bija-panel .section-selector-container button:not(.btn-primary) {
+  border-color: #ff9933 !important;
+  background: #292524 !important;
+  color: #fdba74 !important;
+}
+
+.raj-yoga-bija-panel .step-selector-container button:not(.btn-info) {
+  color: #d6d3d1 !important;
+}
+
+.raj-yoga-bija-panel :is(h2, h3, p, strong) {
+  color: #e7e5e4 !important;
+}
+
+.raj-yoga-bija-panel .timer-circle:not(.active) {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
+.raj-yoga-bija-panel .timer-circle:not(.active) h1,
+.raj-yoga-bija-panel .timer-circle:not(.active) h3 {
+  color: #d6d3d1 !important;
+}
+
+.raj-yoga-bija-panel .phase-indicator:not(.active) {
+  border-color: #57534e !important;
+  background: #292524 !important;
+  color: #d6d3d1 !important;
+}

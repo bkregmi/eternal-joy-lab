@@ -33,8 +33,7 @@ const Menu = () => {
               <ul className={`dropdown-menu ${openDropdown === 'sadhana' ? 'show' : ''}`}>
                 <li><Link className="dropdown-item" to="/blissful-stuties" onClick={closeAll}>Blissful Stuties</Link></li>
                 <li><Link className="dropdown-item" to="/prayers" onClick={closeAll}>Daily Prayer</Link></li>
-                <li><Link className="dropdown-item" to="/pranayama" onClick={closeAll}>Pranayama</Link></li>
-                <li><Link className="dropdown-item" to="/yogasana" onClick={closeAll}>Yogasana</Link></li>
+                <li><Link className="dropdown-item" to="/raj-yoga" onClick={closeAll}>Raj Yoga</Link></li>
                 {user && <li><Link className="dropdown-item" to="/personal-audio" onClick={closeAll}>Personal Audio</Link></li>}
                 <li><Link className="dropdown-item" to="/devas" onClick={closeAll}>Devi/Devata Prayers</Link></li>
               </ul>

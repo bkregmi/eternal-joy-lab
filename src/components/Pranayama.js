@@ -321,7 +321,7 @@ const Pranayama = () => {
               <p style={{ fontSize: '1.1em', color: '#555', lineHeight: '1.6', margin: 0 }}>{activeData[mudraIndex].description}</p>
             </div>
 
-            <div className="timer-circle" style={{ backgroundColor: isActive ? currentPhases[phaseIndex].color : '#f5f5f5' }}>
+            <div className={`timer-circle ${isActive ? 'active' : ''}`} style={{ backgroundColor: isActive ? currentPhases[phaseIndex].color : '#f5f5f5' }}>
               <h1 style={{ fontSize: '5em', margin: '0', color: isActive ? 'white' : '#ccc', fontWeight: 'bold' }}>
                 {isActive ? count : '🕉️'}
               </h1>

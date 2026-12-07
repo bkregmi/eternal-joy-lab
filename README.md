@@ -24,3 +24,4 @@ A static React frontend scaffold for the spiritual website.
 
 - This project is intentionally static and does not include server-side PHP features.
 - Dynamic features such as login, database-backed mala tracking, or save-json will need a separate backend if you want them again.
+- Raj Yoga is available from the main menu and includes Yogasana, Pranayama, chakra exploration, guided meditation, and frequency audio. AI chat is deferred until a secure API backend is configured.

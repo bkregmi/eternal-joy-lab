@@ -2,8 +2,7 @@ import BlissfulStuties from './components/BlissfulStuties';
 import { Routes, Route, NavLink } from 'react-router-dom';
 import Home from './components/Home';
 import Menu from './components/Menu';
-import Pranayama from './components/Pranayama';
-import Yogasana from './components/Yogasana';
+import RajYoga from './components/RajYoga';
 import SlokaViewer from './components/SlokaViewer';
 import Bhajans from './components/Bhajans';
 import SwadhayaVerses from './components/SwadhayaVerses';
@@ -39,8 +38,10 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/prayers" element={<SlokaViewer data={[...prayerData,...InvocationSlokas]} pageTitle="Daily Prayers" />} />
-            <Route path="/pranayama" element={<Pranayama />} />
-            <Route path="/yogasana" element={<Yogasana />} />
+            <Route path="/raj-yoga" element={<RajYoga />} />
+            <Route path="/pranayama" element={<RajYoga initialTab="pranayama" />} />
+            <Route path="/yogasana" element={<RajYoga initialTab="yogasana" />} />
+            <Route path="/chakra-meditation" element={<RajYoga initialTab="meditation" />} />
             <Route path="/scripture-verses" element={<SwadhayaVerses />} />
             <Route path="/scripture-audio" element={<SwadhayaAudio />} />
             <Route path="/bhajans" element={<Bhajans />} />
