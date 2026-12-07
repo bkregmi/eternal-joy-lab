@@ -55,9 +55,9 @@
   }
 
   .sloka-viewer-page .sloka-container {
-    padding-right: 8px !important;
-    padding-left: 8px !important;
+    padding: 5px 6px !important;
     border-left-width: 4px !important;
+    margin-bottom: 6px !important;
   }
 
   .sloka-viewer-page .sanskrit,
@@ -65,12 +65,13 @@
   .sloka-viewer-page .meaning {
     padding-right: 0;
     padding-left: 0;
+    padding-top: 2px;
     border-left: 0;
     margin-top: 0;
   }
 
   .sloka-viewer-page .sanskrit p {
-    font-size: 0.97rem !important;
+    font-size: clamp(1.05rem, 4.4vw, 1.15rem) !important;
   }
 
   .sloka-viewer-page h1 {
