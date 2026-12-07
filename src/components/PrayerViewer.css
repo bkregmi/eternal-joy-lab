@@ -29,3 +29,60 @@
 .meaning p {
   margin: 0.25rem 0;
 }
+
+@media (max-width: 575.98px) {
+  .sloka-viewer-page {
+    padding: 0 !important;
+  }
+
+  .sloka-viewer-page .container-fluid {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .sloka-viewer-page .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .sloka-viewer-page .row > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .sloka-viewer-page .prayer-item {
+    padding: 0;
+  }
+
+  .sloka-viewer-page .sloka-container {
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+    border-left-width: 4px !important;
+  }
+
+  .sloka-viewer-page .sanskrit,
+  .sloka-viewer-page .english,
+  .sloka-viewer-page .meaning {
+    padding-right: 0;
+    padding-left: 0;
+    border-left: 0;
+    margin-top: 0;
+  }
+
+  .sloka-viewer-page .sanskrit p {
+    font-size: 0.97rem !important;
+  }
+
+  .sloka-viewer-page h1 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem) !important;
+  }
+
+  .sloka-viewer-page .controls {
+    gap: 8px !important;
+    padding: 6px 8px !important;
+  }
+
+  .sloka-viewer-page .controls label {
+    font-size: 0.95rem;
+  }
+}
