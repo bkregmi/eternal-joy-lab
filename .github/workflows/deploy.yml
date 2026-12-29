@@ -33,6 +33,7 @@ jobs:
           CI: false
           REACT_APP_ADMIN_USERNAME: ${{ secrets.REACT_APP_ADMIN_USERNAME }}
           REACT_APP_ADMIN_PASSWORD: ${{ secrets.REACT_APP_ADMIN_PASSWORD }}
+          REACT_APP_GURU_API_URL: ${{ vars.GURU_API_URL }}
 
       - name: Configure AWS  Credentials
         uses: aws-actions/configure-aws-credentials@v4

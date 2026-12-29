@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { BookOpen, Compass, Info, Sparkles } from 'lucide-react';
+import { BookOpen, Compass, Info, MessageCircle, Sparkles } from 'lucide-react';
 import Yogasana from './Yogasana';
 import Pranayama from './Pranayama';
 import ClassicChakraMeditation from './ChakraMeditation';
@@ -9,10 +9,11 @@ import ChakraDetails from './chakra/ChakraDetails';
 import ChakraSoundPlayer from './chakra/ChakraSoundPlayer';
 import ChakraAwakeningMeditation from './chakra/ChakraAwakeningMeditation';
 import PranayamaGuide from './chakra/PranayamaGuide';
+import SadhanaChat from './chakra/SadhanaChat';
 import { CHAKRAS_DATA } from '../data/chakras';
 import './RajYoga.css';
 
-export type RajYogaTab = 'yogasana' | 'pranayama' | 'insights' | 'meditation' | 'classic' | 'nadi-shuddhi';
+export type RajYogaTab = 'yogasana' | 'pranayama' | 'insights' | 'meditation' | 'classic' | 'nadi-shuddhi' | 'dialogue';
 
 interface RajYogaProps {
   initialTab?: RajYogaTab;
@@ -168,6 +169,19 @@ export default function RajYoga({ initialTab = 'insights' }: RajYogaProps) {
                   <Compass className="w-3.5 h-3.5" />
                   <span>Nadi Shuddhi</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setExplorerTab('dialogue')}
+                  className={`flex-1 min-w-[105px] py-2.5 px-3 rounded-xl font-sans font-medium text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    currentTab === 'dialogue'
+                      ? 'bg-stone-950 text-stone-100 border border-stone-800/80 shadow-md'
+                      : 'text-stone-400 hover:text-stone-200'
+                  }`}
+                  style={currentTab === 'dialogue' ? { borderBottom: `2px solid ${activeChakra.colorHex}` } : {}}
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Ask Guru</span>
+                </button>
             </div>
 
             <AnimatePresence mode="wait">
@@ -234,6 +248,8 @@ export default function RajYoga({ initialTab = 'insights' }: RajYogaProps) {
                     </div>
                   </div>
                 )}
+
+                {currentTab === 'dialogue' && <SadhanaChat activeChakra={activeChakra} />}
 
               </motion.div>
             </AnimatePresence>

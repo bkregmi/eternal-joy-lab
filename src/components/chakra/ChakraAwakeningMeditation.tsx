@@ -101,6 +101,7 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
 
   const activeChakra = chakras.find((c) => c.id === activeChakraId) || chakras[0];
   const activeScript = MEDITATION_SCRIPTS[activeChakra.id];
+  const publicUrl = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
 
   // Synchronize timers and reset subphase whenever activeChakraId updates from parent or side bar
   useEffect(() => {
@@ -154,9 +155,10 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
         utterance.voice = chosenVoice;
       }
 
-      // Meditatively slow, sweet, and calm rate
-      utterance.rate = 0.68; 
-      utterance.pitch = 1.05;
+      // A slightly slower, neutral-pitch pace tends to sound more natural
+      // across the different voices supplied by each browser and operating system.
+      utterance.rate = 0.82;
+      utterance.pitch = 1.0;
       utterance.volume = 0.95;
 
       utterance.onstart = () => {
@@ -194,9 +196,9 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
         utterance.voice = chosenVoice;
       }
 
-      // Very slow, soft, gradual transition voice
-      utterance.rate = 0.65; 
-      utterance.pitch = 1.08;
+      // Keep transitions calm without slowing the voice enough to sound unnatural.
+      utterance.rate = 0.78;
+      utterance.pitch = 1.0;
       utterance.volume = 0.95;
 
       utterance.onstart = () => {
@@ -229,8 +231,8 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
       if (chosenVoice) {
         utterance.voice = chosenVoice;
       }
-      utterance.rate = 0.68;
-      utterance.pitch = 1.05;
+      utterance.rate = 0.82;
+      utterance.pitch = 1.0;
       utterance.volume = 0.95;
       window.speechSynthesis.speak(utterance);
     } catch (_) {}
@@ -605,7 +607,7 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
             {/* Main Image Frame */}
             <div className="relative w-40 h-40 rounded-full overflow-hidden border border-stone-850 bg-stone-950 flex items-center justify-center shadow-2xl">
               <img
-                src={activeChakra.imagePath}
+                src={`${publicUrl}${activeChakra.imagePath}`}
                 alt={activeChakra.name}
                 className={`w-full h-full object-cover transition-transform duration-1000 ${
                   isActive && subPhase !== "resonance" ? "animate-[spin_60s_linear_infinite]" : ""

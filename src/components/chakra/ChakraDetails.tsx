@@ -7,6 +7,8 @@ interface ChakraDetailsProps {
 }
 
 export default function ChakraDetails({ activeChakra }: ChakraDetailsProps) {
+  const publicUrl = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+
   return (
     <div id="chakra-details-container" className="space-y-6">
       {/* Visual Identity Hero Card */}
@@ -36,7 +38,7 @@ export default function ChakraDetails({ activeChakra }: ChakraDetailsProps) {
             {/* The Image */}
             <div className="relative w-full max-w-[220px] aspect-square rounded-2xl overflow-hidden border border-stone-800 bg-stone-950">
               <img
-                src={activeChakra.imagePath}
+                src={`${publicUrl}${activeChakra.imagePath}`}
                 alt={`${activeChakra.name} Lotus Mandalic Energy Artwork`}
                 className="w-full h-full object-cover transform scale-102 transition-transform duration-700 group-hover:scale-110"
               />
