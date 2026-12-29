@@ -10,7 +10,7 @@ import SwadhayaAudio from './components/SwadhayaAudio';
 import SatsangaAudio from './components/SatsangaAudio';
 import PersonalAudio from './components/PersonalAudio';
 import DocViewer from './components/DocViewer';
-import prayerData from './data/daily-prayers.json';
+import DailyPuja from './components/DailyPuja';
 import { AuthProvider } from './data/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './components/LoginPage';
@@ -22,7 +22,6 @@ import gitaDhyanam from './data/gita-dhyanam.json';
 import gitaVerses from './data/gita-selected-verses.json';
 import suryastakam from './data/suryashtakam.json';
 import Wisdom from './components/Wisdom';
-import InvocationSlokas from './data/invokation-slokas.json';
 
 import './App.css';
 import Footer from './components/Footer';
@@ -37,7 +36,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/prayers" element={<SlokaViewer data={[...prayerData,...InvocationSlokas]} pageTitle="Daily Prayers" />} />
+            <Route path="/prayers" element={<DailyPuja />} />
             <Route path="/raj-yoga" element={<RajYoga />} />
             <Route path="/pranayama" element={<RajYoga initialTab="pranayama" />} />
             <Route path="/yogasana" element={<RajYoga initialTab="yogasana" />} />

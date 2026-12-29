@@ -5,8 +5,8 @@ const SwadhayaAudio = () => {
   const [activeTab, setActiveTab] = useState('gita-sanskrit');
 
   const scriptures = {
-    'gita-sanskrit': { name: 'Bhagawat Gita' },
-    'bhagavatam': { name: 'Bhagavatam' }
+    'gita-sanskrit': { name: 'श्रीमद्भगवद्गीता (Srimad Bhagavad Gita)' },
+    'bhagavatam': { name: 'श्रीमद्भागवतम् (Srimad Bhagavatam)' }
   };
 
   return (
