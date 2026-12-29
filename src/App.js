@@ -3,7 +3,6 @@ import { Routes, Route, NavLink } from 'react-router-dom';
 import Home from './components/Home';
 import Menu from './components/Menu';
 import RajYoga from './components/RajYoga';
-import SlokaViewer from './components/SlokaViewer';
 import Bhajans from './components/Bhajans';
 import SwadhayaVerses from './components/SwadhayaVerses';
 import SwadhayaAudio from './components/SwadhayaAudio';
@@ -20,7 +19,6 @@ import gopiGeet from './data/gopi-geet.json';
 import govindaAdipurusha from './data/govinda-adipurusha.json';
 import gitaDhyanam from './data/gita-dhyanam.json';
 import gitaVerses from './data/gita-selected-verses.json';
-import suryastakam from './data/suryashtakam.json';
 import Wisdom from './components/Wisdom';
 
 import './App.css';
@@ -46,7 +44,6 @@ function App() {
             <Route path="/bhajans" element={<Bhajans />} />
             <Route path="/satsanga-audio" element={<SatsangaAudio />} />
             <Route path="/personal-audio" element={<ProtectedRoute><PersonalAudio /></ProtectedRoute>} />
-            <Route path="/devas" element={<SlokaViewer data={suryastakam} pageTitle="Devi/Devata Prayers" />} />
             <Route path="/wisdom" element={<Wisdom />} />
             <Route path="/view/:loc/:doc/:type" element={<DocViewer />} />
             <Route path="/blissful-stuties" element={<BlissfulStuties />} />

@@ -8,7 +8,7 @@ const Sidebar = () => {
       <div className="widget-bhajans" style={{ marginTop: '20px' }}>
         <h4 className="sh3">Sadhana</h4>
         <ul className="sidebar-menu">
-          <li><Link to="/blissful-stuties">Blissful Stuties</Link></li>
+          <li><Link to="/blissful-stuties">Devotional Hymns &amp; Stotras</Link></li>
           <li><Link to="/prayers">Daily Prayer</Link></li>
         </ul>
         <h4 className="sh3">Nepali Bhajans</h4>

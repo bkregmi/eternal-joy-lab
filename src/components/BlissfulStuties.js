@@ -21,7 +21,8 @@ const BlissfulStuties = () => {
     <div className="blissful-stuties">
       <SlokaViewer 
         data={showRamStuti ? ramStutiData : [stutiesData[activeIndex]]} 
-        pageTitle={showRamStuti ? 'Ram Stuti' : stutiesData[activeIndex].title}
+        pageTitle="Devotional Hymns & Stotras"
+        centerHeader
         headerAction={
           <select
             className="form-select"

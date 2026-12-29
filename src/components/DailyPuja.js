@@ -5,6 +5,7 @@ import guruStotram from '../data/guru-stotram.json';
 import hanumanChalisa from '../data/hanuman-chalisa.json';
 import vishnuSahasranama from '../data/vishnu-sahasranama.json';
 import gopalSahasranama from '../data/gopal-sahastranam.json';
+import suryastakam from '../data/suryashtakam.json';
 import SlokaViewer from './SlokaViewer';
 
 const recitations = [
@@ -13,6 +14,7 @@ const recitations = [
   { value: 'hanuman-chalisa', label: 'Hanuman Chalisa', data: hanumanChalisa },
   { value: 'vishnu-sahasranama', label: 'Vishnu Sahasranama', data: vishnuSahasranama },
   { value: 'gopal-sahasranama', label: 'Gopal Sahasranama', data: gopalSahasranama },
+  { value: 'suryastakam', label: 'Suryastakam', data: suryastakam },
 ];
 
 const dailyPujaOptions = dailyPujaData.map((item, index) => ({
@@ -61,6 +63,7 @@ const DailyPuja = () => {
       data={selectedOption.data}
       pageTitle="दैनिक पुजा तथा नित्य पाठ (Daily Puja & Recitations)"
       headerAction={headerAction}
+      centerHeader
     />
   );
 };

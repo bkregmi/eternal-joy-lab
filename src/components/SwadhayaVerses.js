@@ -12,13 +12,13 @@ const ScripturePlaceholder = ({ pageTitle, headerAction }) => {
 
   return (
     <div className="container-fluid" style={{ padding: '10px 15px', backgroundColor: '#fcfaf5', minHeight: '100vh' }}>
-      <div className="d-flex flex-column flex-md-row align-items-center justify-content-md-between gap-2">
-        <h1 className="text-center text-md-start" style={{ color: '#c92200', fontSize: '2em', fontFamily: "'Georgia', serif", fontWeight: 'bold', margin: 0 }}>
+      <div className="d-flex flex-column align-items-center gap-2">
+        <h1 className="text-center w-100" style={{ color: '#c92200', fontSize: '2em', fontFamily: "'Georgia', serif", fontWeight: 'bold', margin: 0 }}>
           {pageTitle}
         </h1>
         <div style={{ width: '100%', maxWidth: '280px' }}>{headerAction}</div>
       </div>
-      <div style={{ width: '80px', height: '3px', background: '#ff9933', margin: '8px 0 12px' }} />
+      <div style={{ width: '80px', height: '3px', background: '#ff9933', margin: '8px auto 12px' }} />
       <p role="status" style={{ background: '#fff', borderLeft: '6px solid #ff9933', borderRadius: '12px', padding: '16px' }}>
         A suitable, reliable source for this text has not been selected yet. Content will be added here after the edition is verified.
       </p>
@@ -82,6 +82,7 @@ const SwadhayaVerses = () => {
         data={scripture.data}
         pageTitle={scripture.title}
         headerAction={headerAction}
+        centerHeader
       />
     </div>
   );

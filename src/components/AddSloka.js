@@ -89,7 +89,7 @@ const AddSloka = () => {
           <label>Target Category (JSON File)</label>
           <select className="form-control" value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="daily-prayers">Daily Prayers</option>
-            <option value="blissful-stuties">Blissful Stuties</option>
+            <option value="blissful-stuties">Devotional Hymns &amp; Stotras</option>
             <option value="invokation-slokas">Invocation Slokas</option>
             <option value="bhajans">Nepali Bhajans</option>
           </select>
