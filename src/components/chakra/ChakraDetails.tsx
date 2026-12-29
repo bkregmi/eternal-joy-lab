@@ -7,7 +7,7 @@ interface ChakraDetailsProps {
 }
 
 export default function ChakraDetails({ activeChakra }: ChakraDetailsProps) {
-  const publicUrl = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+  const publicUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   return (
     <div id="chakra-details-container" className="space-y-6">

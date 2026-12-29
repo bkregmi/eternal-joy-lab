@@ -21,7 +21,7 @@ const PoseImage = ({ src, alt }) => {
     }}>
       {!hasError ? (
         <img 
-          src={`${process.env.PUBLIC_URL}/${src}`} 
+          src={`${import.meta.env.BASE_URL}${src}`}
           alt={alt} 
           style={{ maxHeight: '100px', borderRadius: '5px' }} 
           onError={() => setHasError(true)}

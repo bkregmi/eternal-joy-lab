@@ -26,7 +26,7 @@ jobs:
 
       - name: Install and Build
         run: |
-          npm install
+          npm ci
           node src/data/generate-playlist.js
           npm run build
         env:

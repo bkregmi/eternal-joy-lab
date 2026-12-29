@@ -10,7 +10,7 @@ const DocViewer = () => {
 
     // Construct file path safely
     const safeType = type === 'php' ? 'html' : type;
-    const fullPath = `${process.env.PUBLIC_URL || ''}/${loc}/${doc}.${safeType}`;
+    const fullPath = `${import.meta.env.BASE_URL}${loc}/${doc}.${safeType}`;
 
     switch (type) {
       case 'pdf':

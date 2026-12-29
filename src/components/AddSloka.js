@@ -32,7 +32,7 @@ const AddSloka = () => {
     setGeneratedJson(jsonString);
 
     // FAST TESTING: If developing locally, log the payload and skip the network call
-    if (process.env.NODE_ENV === 'development') {
+    if (import.meta.env.DEV) {
       console.log("DEV MODE: Payload that would be sent to Lambda:", { filePath: `src/data/${category}.json`, newEntry, type: 'array-push' });
       setStatus({ type: 'success', message: '✅ [DEV] Logic verified. Check console for payload.' });
       return;

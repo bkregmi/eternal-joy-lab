@@ -101,7 +101,7 @@ export default function ChakraMeditation({ chakras, activeChakraId, onSelectChak
 
   const activeChakra = chakras.find((c) => c.id === activeChakraId) || chakras[0];
   const activeScript = MEDITATION_SCRIPTS[activeChakra.id];
-  const publicUrl = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+  const publicUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   // Synchronize timers and reset subphase whenever activeChakraId updates from parent or side bar
   useEffect(() => {

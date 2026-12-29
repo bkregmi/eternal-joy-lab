@@ -17,8 +17,8 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (username, password) => {
-    const expectedUser = (process.env.REACT_APP_ADMIN_USERNAME || "").trim();
-    const expectedPass = (process.env.REACT_APP_ADMIN_PASSWORD || "").trim();
+    const expectedUser = (import.meta.env.REACT_APP_ADMIN_USERNAME || "").trim();
+    const expectedPass = (import.meta.env.REACT_APP_ADMIN_PASSWORD || "").trim();
 
     if (!expectedUser || !expectedPass) {
       console.error("Login Error: REACT_APP_ADMIN_USERNAME or PASSWORD variables are missing from the build. Check your GitHub Secrets or local .env file.");
